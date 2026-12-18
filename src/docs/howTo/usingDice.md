@@ -1,4 +1,4 @@
-Owlbear Rodeo supports a physically simulated 3D dice tray and dice. To access these features click the Show Dice Tray icon in the top left of the map view.
+Runefold supports a physically simulated 3D dice tray and dice. To access these features click the Show Dice Tray icon in the top left of the map view.
 
 ![Open Dice Tray](openDiceTray)
 
@@ -26,7 +26,7 @@ To share dice rolls with other party members you can click the Share Dice Rolls 
 
 ## Styling Your Dice
 
-Owlbear Rodeo has a bunch of varying dice styles to choose from.
+Runefold has a bunch of varying dice styles to choose from.
 To change your dice style click the Select Dice Style button in the top left of the dice tray.
 
 ![Dice Styles](diceStyles)

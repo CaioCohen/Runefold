@@ -27,7 +27,7 @@ function About() {
           The Goal
         </Text>
         <Text variant="body2" as="p">
-          Owlbear Rodeo is an attempt to make a web app to run tabletop
+          Runefold is an attempt to make a web app to run tabletop
           encounters without the complicated setup process needed for other
           VTTs.
         </Text>

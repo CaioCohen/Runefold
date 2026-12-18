@@ -2,6 +2,6 @@
 
 ---
 
-### Can my stream use Owlbear Rodeo?
+### Can my stream use Runefold?
 
 Sure!

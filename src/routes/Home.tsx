@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Flex, Button, Image, Text, IconButton, Link } from "theme-ui";
+import { Flex, Button, Text } from "theme-ui";
 
 import Footer from "../components/Footer";
 
@@ -10,13 +10,6 @@ import GettingStartedModal from "../modals/GettingStartedModal";
 import HelpIcon from "../icons/HelpIcon";
 
 import { useAuth } from "../contexts/AuthContext";
-
-import RedditIcon from "../icons/SocialRedditIcon";
-import TwitterIcon from "../icons/SocialTwitterIcon";
-import YouTubeIcon from "../icons/SocialYouTubeIcon";
-import SocialPatreonIcon from "../icons/SocialPatreonIcon";
-
-import owlington from "../images/Owlington.png";
 
 function Home() {
   const [isStartModalOpen, setIsStartModalOpen] = useState(false);
@@ -49,9 +42,9 @@ function Home() {
         mb={2}
       >
         <Text variant="display" as="h1" sx={{ textAlign: "center" }}>
-          Owlbear Rodeo
+          Runefold
         </Text>
-        <Image src={owlington} m={2} />
+        <Text as="p" sx={{ textAlign: "center" }}>criado por caio</Text>
         <Button
           variant="secondary"
           m={2}
@@ -71,45 +64,8 @@ function Home() {
           Join Game
         </Button>
         <Text variant="caption" as="p" sx={{ textAlign: "center" }}>
-          Legacy v{process.env.REACT_APP_VERSION}
+          v{process.env.REACT_APP_VERSION}
         </Text>
-        <Button
-          as="a"
-          // @ts-ignore
-          href="https://owlbear.rodeo/"
-          mt={4}
-          mx={2}
-          mb={2}
-          sx={{
-            display: "flex",
-            alignItems: "flex-end",
-            justifyContent: "center",
-          }}
-        >
-          Owlbear Rodeo 2.0
-        </Button>
-        <Flex mb={4} mt={0} sx={{ justifyContent: "center" }}>
-          <Link href="https://www.reddit.com/r/OwlbearRodeo/">
-            <IconButton title="Reddit" aria-label="Reddit">
-              <RedditIcon />
-            </IconButton>
-          </Link>
-          <Link href="https://twitter.com/OwlbearRodeo">
-            <IconButton title="Twitter" aria-label="Twitter">
-              <TwitterIcon />
-            </IconButton>
-          </Link>
-          <Link href="https://www.youtube.com/channel/UCePe1wJC53_7fbBbSECG7YQ">
-            <IconButton title="YouTube" aria-label="YouTube">
-              <YouTubeIcon />
-            </IconButton>
-          </Link>
-          <Link href="https://patreon.com/owlbearrodeo">
-            <IconButton title="Patreon" aria-label="Patreon">
-              <SocialPatreonIcon />
-            </IconButton>
-          </Link>
-        </Flex>
         <JoinModal
           isOpen={isJoinModalOpen}
           onRequestClose={() => setIsJoinModalOpen(false)}

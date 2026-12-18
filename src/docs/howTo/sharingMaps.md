@@ -2,7 +2,7 @@ Once you have started a game you can share a map to all other party members by c
 
 ## Default Maps
 
-Owlbear Rodeo comes with a selection of default maps that allow you to quickly get up and running.
+Runefold comes with a selection of default maps that allow you to quickly get up and running.
 
 ![Default Maps](defaultMaps)
 
@@ -16,9 +16,9 @@ When the default maps don't suit your needs you can upload a custom map.
 
 To do this open the Map Select Screen and then either click the Add Map button in the top right or simply drag an image from your computer into the list of maps.
 
-Once a custom map has been added Owlbear Rodeo will use its machine learning based grid detection to set up your map for you.
+Once a custom map has been added Runefold will use its machine learning based grid detection to set up your map for you.
 
-`Note: When uploading a custom map keep the file size in mind. Maps are shared between users in Owlbear Rodeo so if a map is taking too long to load for other party members consider changing the Quality option in the advanced map settings.`
+`Note: When uploading a custom map keep the file size in mind. Maps are shared between users in Runefold so if a map is taking too long to load for other party members consider changing the Quality option in the advanced map settings.`
 
 ## Editing Maps
 
@@ -34,7 +34,7 @@ Next there are the Column and Row properties. Columns represent how many grid ce
 
 Next you can set the name of your map shown in the Map Select Screen.
 
-`Tip: If Owlbear Rodeo's grid detection feature fails to automatically fill the Column and Row properties for you, you can also include them in the file name of the uploaded map. E.g. River [10x15] will create a map named River with 10 columns and 15 rows.`
+`Tip: If Runefold's grid detection feature fails to automatically fill the Column and Row properties for you, you can also include them in the file name of the uploaded map. E.g. River [10x15] will create a map named River with 10 columns and 15 rows.`
 
 ## Editing Maps (Advanced)
 
@@ -45,7 +45,7 @@ When editing a map there are also a few more advanced settings available.
 A brief summary of these settings is listed below.
 
 - Grid Type: Change the type of grid to use for the map. Either Square, Hex Vertical and Hex Horizontal.
-- Draw Grid: When enabled Owlbear Rodeo will draw a grid on top of your map, this is useful if a custom map you have uploaded doesn't include a grid.
+- Draw Grid: When enabled Runefold will draw a grid on top of your map, this is useful if a custom map you have uploaded doesn't include a grid.
 - Snap to Grid: When enabled tokens, drawing, fog and measurements will attempt to snap to the grid.
 - Grid Measurement: How measurements should be calculated.
   - Chessboard (D&D 5e): Distance on a chessboard.
@@ -53,7 +53,7 @@ A brief summary of these settings is listed below.
   - Euclidean: Distance as the crow flies.
   - Manhattan: Distance while only moving horizontal and vertical.
 - Grid Scale: How large is each grid cell.
-- Quality: When uploading a map Owlbear Rodeo will automatically generate various quality options, selecting a lower quality may help speed up map sending in resource constrained environments.
+- Quality: When uploading a map Runefold will automatically generate various quality options, selecting a lower quality may help speed up map sending in resource constrained environments.
 - Allow others to edit: These properties control what other party members can edit when viewing your map.
   - Fog: Controls whether others can edit the maps fog (default disabled).
   - Drawings: Controls whether others can add drawings to the map (default enabled).

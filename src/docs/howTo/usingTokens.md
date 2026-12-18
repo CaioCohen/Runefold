@@ -4,7 +4,7 @@ Once you have a map shared between a party all players can drag tokens from the 
 
 ## Default Tokens
 
-Owlbear Rodeo comes with a variety of default tokens that represent various player classes and monsters in a fantasy setting.
+Runefold comes with a variety of default tokens that represent various player classes and monsters in a fantasy setting.
 
 ![Default Tokens](defaultTokens)
 
@@ -32,7 +32,7 @@ To delete a token drag in into the delete button that appears when dragging.
 
 ## Custom Tokens
 
-When you need more then the default tokens Owlbear Rodeo allows you to upload a custom token. Custom tokens are similar to custom maps and can be uploaded in a similar way.
+When you need more then the default tokens Runefold allows you to upload a custom token. Custom tokens are similar to custom maps and can be uploaded in a similar way.
 
 ![Custom Tokens](customTokens)
 
@@ -40,7 +40,7 @@ To upload a custom token select the Edit Tokens Button at the bottom of the Toke
 
 To upload a new token either click the Add Token Button or drag an image into the Edit Tokens Screen.
 
-`Tip: Owlbear Rodeo has full transparency support for tokens. This means that players can only interact with visible parts of a token so feel free to upload creatures that might have large extended areas like wings.`
+`Tip: Runefold has full transparency support for tokens. This means that players can only interact with visible parts of a token so feel free to upload creatures that might have large extended areas like wings.`
 
 ## Editing Tokens
 

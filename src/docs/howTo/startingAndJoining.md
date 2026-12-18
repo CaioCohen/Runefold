@@ -1,6 +1,6 @@
 ## Starting a game
 
-To start a game in Owlbear Rodeo head to the [home page](https://owlbear.rodeo) and click the Start Game button.
+To start a game in Runefold head to the [home page](/) and click the Start Game button.
 
 ![Start Game](startGame)
 
@@ -15,7 +15,7 @@ Once a game has been started you can invite players by clicking the Add Party Me
 Joining a game can be done in two ways.
 
 1. Visiting the same link as someone already in the game.
-2. Clicking the Join Game button on the [home page](https://owlbear.rodeo) and entering the ID of the game.
+2. Clicking the Join Game button on the [home page](/) and entering the ID of the game.
 
 ## Creating a Nickname
 
