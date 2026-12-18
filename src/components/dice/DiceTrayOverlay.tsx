@@ -14,6 +14,7 @@ import Dice from "../../dice/Dice";
 import LoadingOverlay from "../LoadingOverlay";
 import DiceButtons from "./DiceButtons";
 import DiceResults from "./DiceResults";
+import CustomRollPanel from "./CustomRollPanel";
 
 import DiceTray from "../../dice/diceTray/DiceTray";
 
@@ -55,6 +56,7 @@ function DiceTrayOverlay({
 
   const [diceTraySize, setDiceTraySize] =
     useState<"single" | "double">("single");
+  const [customOpen, setCustomOpen] = useState(false);
   const { assetLoadStart, assetLoadFinish, isLoading } = useDiceLoading();
   const [fullScreen] = useSetting("map.fullScreen");
 
@@ -255,7 +257,7 @@ function DiceTrayOverlay({
       }
       const mapRect = map.getBoundingClientRect();
 
-      const availableWidth = mapRect.width - 108; // Subtract padding
+      const availableWidth = Math.max(100, mapRect.width - 108 - (customOpen ? 220 : 0));
       const availableHeight = mapRect.height - 80; // Subtract paddding and open icon
 
       let height = Math.min(availableHeight, 1000);
@@ -287,7 +289,7 @@ function DiceTrayOverlay({
         renderCleanup();
       }
     };
-  }, [diceTraySize, fullScreen, isOpen]);
+  }, [diceTraySize, fullScreen, isOpen, customOpen]);
 
   // Update dice rolls
   useEffect(() => {
@@ -330,7 +332,7 @@ function DiceTrayOverlay({
     >
       <Box
         sx={{
-          transform: "translateX(50px)",
+          transform: `translateX(${customOpen ? 270 : 50}px)`,
           width: "100%",
           height: "100%",
           pointerEvents: "all",
@@ -355,6 +357,7 @@ function DiceTrayOverlay({
         />
       </Box>
       <DiceButtons
+        onCustomize={() => setCustomOpen(!customOpen)}
         diceRolls={diceRolls}
         onDiceAdd={(style, type) => {
           handleDiceAdd(style, type);
@@ -367,6 +370,7 @@ function DiceTrayOverlay({
         onShareDiceChange={onShareDiceChange}
         loading={isLoading}
       />
+      {customOpen && <CustomRollPanel />}
       {isLoading && (
         <Box
           sx={{

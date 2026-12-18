@@ -29,6 +29,23 @@ export default class GameServer {
       const gameState = new GameState(this.io, socket, this.gameRepo);
       let _gameId: string;
 
+      let lastCustomRoll = 0;
+      socket.on("custom_roll", (result: any, acknowledge?: (ok: boolean) => void) => {
+        const room = gameState.getGameId();
+        const valid = room && result && typeof result.id === "string" && result.id.length <= 64 &&
+          typeof result.name === "string" && result.name.length <= 80 &&
+          (result.kind === "d20" || result.kind === "damage") &&
+          Array.isArray(result.lines) && result.lines.length <= 41 &&
+          result.lines.every((line: any) => typeof line === "string" && line.length <= 2000) &&
+          (result.summary === undefined || (typeof result.summary === "string" && result.summary.length <= 300)) &&
+          (result.damageTotal === undefined || (Number.isFinite(result.damageTotal) && Math.abs(result.damageTotal) <= 1000000)) &&
+          Date.now() - lastCustomRoll >= 250;
+        if (!valid) { if (typeof acknowledge === "function") acknowledge(false); return; }
+        lastCustomRoll = Date.now();
+        socket.to(room!).emit("custom_roll", { result, senderId: socket.id });
+        if (typeof acknowledge === "function") acknowledge(true);
+      });
+
       socket.on("signal", (data: string) => {
         try {
           const { to, signal } = JSON.parse(data);

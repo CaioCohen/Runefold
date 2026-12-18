@@ -7,6 +7,7 @@ import { isStreamStopped, omit } from "../helpers/shared";
 import { useParty } from "../contexts/PartyContext";
 
 import Party from "../components/party/Party";
+import { CustomRollProvider } from "../contexts/CustomRollContext";
 
 /**
  * @typedef {object} NetworkedPartyProps
@@ -151,13 +152,13 @@ function NetworkedParty({ gameId, session }: NetworkedPartyProps) {
 
   return (
     <>
-      <Party
+      <CustomRollProvider session={session}><Party
         gameId={gameId}
         onStreamStart={handleStreamStart}
         onStreamEnd={handleStreamEnd}
         stream={stream}
         partyStreams={partyStreams}
-      />
+      /></CustomRollProvider>
     </>
   );
 }

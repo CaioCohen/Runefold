@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Flex, Box, Text } from "theme-ui";
 import SimpleBar from "simplebar-react";
 
@@ -21,6 +21,7 @@ import {
   StreamStartEventHandler,
 } from "../../types/Events";
 import { Timer as TimerType } from "../../types/Timer";
+import { useCustomRolls } from "../../contexts/CustomRollContext";
 
 type PartyProps = {
   gameId: string;
@@ -40,6 +41,8 @@ function Party({
   const setPlayerState = usePlayerUpdater();
   const playerState = usePlayerState();
   const partyState = useParty();
+  const { logs } = useCustomRolls();
+  const [showLogs, setShowLogs] = useState(false);
 
   const [fullScreen] = useSetting<boolean>("map.fullScreen");
   const [shareDice, setShareDice] = useSetting<boolean>("dice.shareDice");
@@ -182,9 +185,14 @@ function Party({
             onTimerStop={handleTimerStop}
             timer={playerState.timer}
           />
+          <button type="button" aria-label="Logs" title="Logs" onClick={() => setShowLogs(!showLogs)}>☰</button>
           <SettingsButton />
         </Flex>
       </Box>
+      {showLogs && <Box bg="overlay" p={2} sx={{position:"absolute", left:"100%", bottom:0, width:"320px", maxWidth:"70vw", maxHeight:"70vh", overflowY:"auto", zIndex:10}}>
+        <Text as="h2">Logs</Text>
+        {logs.map(({result,author}) => <details key={result.id}><summary>{author}: {result.name}{result.summary ? ` — ${result.summary}` : ''}{result.damageTotal !== undefined ? ` — dano ${result.damageTotal}` : ''}</summary><Text as="div">{new Date(result.timestamp).toLocaleTimeString()}</Text>{result.lines.map((line,i)=><Text as="div" key={i}>{line}</Text>)}</details>)}
+      </Box>}
       <DiceTrayButton
         shareDice={shareDice}
         onShareDiceChange={handleShareDiceChange}

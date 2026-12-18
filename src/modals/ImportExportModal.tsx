@@ -23,6 +23,7 @@ import { Token } from "../types/Token";
 import { Group } from "../types/Group";
 import { RequestCloseEventHandler } from "../types/Events";
 import { Asset } from "../types/Asset";
+import { CustomRoll, validateRoll } from "../helpers/customRolls";
 
 const importDBName = "OwlbearRodeoImportDB";
 
@@ -440,6 +441,16 @@ function ImportExportModal({
           }
         }
       );
+      const importedRolls = (await importDB.table("user").get("customRolls"))?.value;
+      if (Array.isArray(importedRolls)) {
+        const valid: CustomRoll[] = importedRolls.filter(validateRoll);
+        const ids: Record<string, string> = {};
+        valid.forEach((roll) => { ids[roll.id] = uuid(); });
+        const existing = (await db.table("user").get("customRolls"))?.value;
+        const copies = valid.map((roll) => ({ ...roll, id: ids[roll.id], damageId: roll.damageId ? ids[roll.damageId] : undefined }));
+        await db.table("user").put({ key: "customRolls", value: [...(Array.isArray(existing) ? existing.filter(validateRoll) : []), ...copies] });
+        window.dispatchEvent(new Event("custom-rolls-changed"));
+      }
       const totalImportedMaps = checkedMaps.length - unprocessedMaps
       const totalImportedTokens = checkedTokens.length - unprocessedTokens
       addSuccessToast("Imported", totalImportedMaps, totalImportedTokens);

@@ -106,6 +106,9 @@ let service = {
     }
 
     const filter = (table: string, value: any) => {
+      if (table === "user") {
+        return value.key === "customRolls";
+      }
       if (table === "maps") {
         return mapIds.includes(value.id);
       }

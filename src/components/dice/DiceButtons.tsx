@@ -35,6 +35,7 @@ type DiceButtonsProps = {
   shareDice: boolean;
   onShareDiceChange: DiceShareChangeEventHandler;
   loading: boolean;
+  onCustomize: () => void;
 };
 
 function DiceButtons({
@@ -46,6 +47,7 @@ function DiceButtons({
   shareDice,
   onShareDiceChange,
   loading,
+  onCustomize,
 }: DiceButtonsProps) {
   const [currentDiceStyle, setCurrentDiceStyle] = useSetting("dice.style");
   const [currentDice, setCurrentDice] = useState<DefaultDice>(
@@ -160,6 +162,7 @@ function DiceButtons({
           {buttons.map((button) => (
             <DiceButton disabled={loading} {...button} />
           ))}
+          <IconButton aria-label="Customize" title="Customize" onClick={onCustomize}>✎</IconButton>
           <Divider />
           <IconButton
             aria-label={
