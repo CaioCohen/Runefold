@@ -486,7 +486,7 @@ function Token({
                 </Group>
               </Group>
             ) : null}
-            {tokenState.label ? (
+            {tokenState.label || (tokenState.healthMax ?? 0) > 0 ? (
               <TokenLabel
                 tokenState={tokenState}
                 width={tokenWidth}

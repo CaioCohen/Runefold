@@ -1,17 +1,11 @@
 services:
   - type: web
-    name: Owlbear Rodeo Legacy
+    name: runefold-frontend
     runtime: static
     buildCommand: yarn build
     staticPublishPath: ./build
     pullRequestPreviewsEnabled: false
     branch: main
-    buildFilter:
-      paths:
-      - src/**/*.js
-      - src/**/*.ts
-      ignoredPaths:
-      - src/**/*.test.js
     routes:
       - type: rewrite
         source: /*
@@ -27,7 +21,7 @@ services:
         - key: REACT_APP_BROKER_URL
           fromService:
             type: web
-            name: "Owlbear Rodeo Backend"
+            name: "runefold-backend"
             envVarKey: RENDER_EXTERNAL_URL
         - key: REACT_APP_MAINTENANCE
           value: false
@@ -37,7 +31,7 @@ services:
           value: "16.16.0"
   # A Docker web service
   - type: web
-    name: Owlbear Rodeo Backend
+    name: runefold-backend
     runtime: docker
     region: oregon # optional (defaults to oregon) check other regions here: https://render.com/docs/regions
     plan: free
@@ -47,11 +41,9 @@ services:
     numInstances: 1
     healthCheckPath: /health
     envVars:
-      - key: ORIGIN_WHITELIST
-        fromService:
-          type: web
-          name: "Owlbear Rodeo Legacy"
-          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      # The backend interprets this as a regular expression, including anchors.
+      - key: ALLOW_ORIGIN
+        value: '^https://runefold-frontend\.onrender\.com$'
       - key: PORT
         value: 9000
       - key: NODE_VERSION

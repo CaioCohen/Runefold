@@ -26,6 +26,7 @@ import {
 import { TokenState } from "../../types/TokenState";
 import { Map } from "../../types/Map";
 import { TokenCategory } from "../../types/Token";
+import { parseHealth } from "../../helpers/health";
 
 const tokenCategories: Record<
   TokenCategory,
@@ -75,6 +76,30 @@ function TokenMenu({
   const userId = useUserId();
 
   const wasOpen = usePrevious(isOpen);
+  const [healthText, setHealthText] = useState("0/0");
+  const [editingHealth, setEditingHealth] = useState(false);
+  const [healthError, setHealthError] = useState(false);
+  useEffect(() => {
+    if (!editingHealth) {
+      setHealthText(`${tokenState?.healthCurrent ?? 0}/${tokenState?.healthMax ?? 0}`);
+    }
+  }, [tokenState?.id, tokenState?.healthCurrent, tokenState?.healthMax, editingHealth]);
+
+  function commitHealth() {
+    if (!tokenState) return;
+    const health = parseHealth(healthText);
+    setEditingHealth(false);
+    if (!health) {
+      setHealthError(true);
+      setHealthText(`${tokenState.healthCurrent ?? 0}/${tokenState.healthMax ?? 0}`);
+      return;
+    }
+    setHealthError(false);
+    setHealthText(`${health.current}/${health.max}`);
+    if (health.current !== (tokenState.healthCurrent ?? 0) || health.max !== (tokenState.healthMax ?? 0)) {
+      onTokenStateChange({ [tokenState.id]: { healthCurrent: health.current, healthMax: health.max } });
+    }
+  }
 
   const [menuLeft, setMenuLeft] = useState(0);
   const [menuTop, setMenuTop] = useState(0);
@@ -207,6 +232,25 @@ function TokenMenu({
             autoComplete="off"
           />
         </Flex>
+        <Flex sx={{ alignItems: "center" }}>
+          <Text as="label" variant="body2" sx={{ width: "45%", fontSize: "16px" }} p={1}>
+            Vida:
+          </Text>
+          <Input
+            id="changeTokenHealth"
+            aria-label="Vida atual e máxima"
+            aria-invalid={healthError}
+            title="Vida atual/máxima; use + ou - para ajustar a vida atual"
+            value={healthText}
+            onFocus={() => { setEditingHealth(true); setHealthError(false); }}
+            onChange={(event) => setHealthText(event.target.value)}
+            onBlur={commitHealth}
+            onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); event.currentTarget.blur(); } }}
+            sx={{ padding: "4px", border: "none", minWidth: 0 }}
+            autoComplete="off"
+          />
+        </Flex>
+        {healthError && <Text role="alert" sx={{ fontSize: "12px", color: "red" }}>Vida inválida</Text>}
         <Box
           sx={{
             display: "flex",

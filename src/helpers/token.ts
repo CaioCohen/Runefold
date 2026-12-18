@@ -23,6 +23,8 @@ export function createTokenState(
     size: token.defaultSize,
     category: token.defaultCategory,
     label: token.defaultLabel,
+    healthCurrent: 0,
+    healthMax: 0,
     statuses: [],
     x: position.x,
     y: position.y,

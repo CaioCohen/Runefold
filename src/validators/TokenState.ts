@@ -33,6 +33,8 @@ export const TokenStateSchema = {
         label: {
           type: "string",
         },
+        healthCurrent: { type: "number", minimum: 0 },
+        healthMax: { type: "number", minimum: 0 },
         lastModified: {
           type: "number",
         },

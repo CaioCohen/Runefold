@@ -9,6 +9,8 @@ export type BaseTokenState = {
   size: number;
   category: TokenCategory;
   label: string;
+  healthCurrent?: number;
+  healthMax?: number;
   statuses: Color[];
   x: number;
   y: number;

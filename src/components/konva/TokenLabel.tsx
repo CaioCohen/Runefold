@@ -106,6 +106,18 @@ function TokenLabel({ tokenState, width, height }: TokenLabelProps) {
           hitFunc={() => {}}
         />
       </Group>
+      {(tokenState.healthMax ?? 0) > 0 && (() => {
+        const barWidth = width * 0.8;
+        const barHeight = Math.max(height * 0.06, 2);
+        const barY = tokenState.label ? defaultFontSize * fontScale + paddingY : 0;
+        const fraction = Math.max(0, Math.min(1, (tokenState.healthCurrent ?? 0) / (tokenState.healthMax ?? 1)));
+        return (
+          <Group x={(width - barWidth) / 2} y={barY} listening={false}>
+            <Rect width={barWidth} height={barHeight} fill="rgba(25,25,25,0.85)" cornerRadius={barHeight / 2} />
+            <Rect width={barWidth * fraction} height={barHeight} fill="#e53935" cornerRadius={barHeight / 2} />
+          </Group>
+        );
+      })()}
       {/* Use an invisible text block to work out text sizing */}
       <Text
         visible={false}
