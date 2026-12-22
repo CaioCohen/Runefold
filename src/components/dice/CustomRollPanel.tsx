@@ -5,7 +5,7 @@ import { useCustomRolls } from "../../contexts/CustomRollContext";
 import { CustomRoll, Die, Term, executeRoll, validateRoll } from "../../helpers/customRolls";
 
 const blank = (): CustomRoll => ({ id: uuid(), name: "", kind: "d20", count: 1, modifier: 0, mode: "normal", terms: [] });
-const fieldStyle = { bg: "muted", color: "text", border: "1px solid", borderColor: "border", borderRadius: 4, fontFamily: "body2", fontSize: 1, minWidth: 0 };
+const fieldStyle = { bg: "background", color: "text", border: "1px solid", borderColor: "border", borderRadius: 4, fontFamily: "body2", fontSize: 1, minWidth: 0, "& option": { backgroundColor: "background", color: "text" } };
 const labelStyle = { display: "block", fontFamily: "body2", fontSize: 0, color: "gray", mb: 1 };
 
 export default function CustomRollPanel() {

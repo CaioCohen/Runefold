@@ -191,7 +191,7 @@ function Party({
       </Box>
       {showLogs && <Box bg="overlay" p={2} sx={{position:"absolute", left:"100%", bottom:0, width:"320px", maxWidth:"70vw", maxHeight:"70vh", overflowY:"auto", zIndex:10}}>
         <Text as="h2">Logs</Text>
-        {logs.map(({result,author}) => <details key={result.id}><summary>{author}: {result.name}{result.summary ? ` — ${result.summary}` : ''}{result.damageTotal !== undefined ? ` — dano ${result.damageTotal}` : ''}</summary><Text as="div">{new Date(result.timestamp).toLocaleTimeString()}</Text>{result.lines.map((line,i)=><Text as="div" key={i}>{line}</Text>)}</details>)}
+        {logs.map(({result,author}) => <details key={result.id} style={{ marginBottom: 8 }}><summary>{author}: {result.name}{result.summary ? ` — ${result.summary}` : ''}{result.damageTotal !== undefined ? ` — dano ${result.damageTotal}` : ''}</summary>{result.lines.map((line,i)=><Text as="div" key={i} sx={{ fontFamily: "body2", fontSize: 1, lineHeight: 1.5, py: 1, borderBottom: "1px solid", borderColor: "muted" }}>{line.split(/(~~[^~]+~~)/g).map((part,j) => part.startsWith('~~') && part.endsWith('~~') ? <s key={j}>{part.slice(2,-2)}</s> : part)}</Text>)}</details>)}
       </Box>}
       <DiceTrayButton
         shareDice={shareDice}

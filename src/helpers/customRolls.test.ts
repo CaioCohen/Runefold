@@ -23,6 +23,11 @@ test('sem acertos o dano vinculado é zero', () => {
   const one={...attack,count:1,mode:'normal' as const};
   expect(executeRoll(one,damage,20,roller([2,1])).damageTotal).toBe(0);
 });
+test('formata ataque com vantagem e omite extras ausentes', () => {
+  const one = {...attack, count: 1, terms: [], damageId: undefined};
+  expect(executeRoll(one, undefined, undefined, roller([13, 10])).lines[0]).toBe('d20[13, ~~10~~] + 3 = 16');
+  expect(executeRoll(one, undefined, undefined, roller([13, 13])).lines[0]).toBe('d20[13, ~~13~~] + 3 = 16');
+});
 test('resume os totais sem target e conta acertos e críticos com target', () => {
   const two={...attack,count:2,mode:'normal' as const,terms:[],damageId:undefined};
   expect(executeRoll(two,undefined,undefined,roller([10,20])).summary).toBe('Resultados: 13, 23');

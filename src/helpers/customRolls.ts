@@ -30,9 +30,17 @@ export function executeRoll(r: CustomRoll, damage: CustomRoll | undefined, targe
     const hit = target === undefined ? undefined : chosen === 20 || (chosen !== 1 && total >= target);
     totals.push(total);
     if (hit) { hits++; if (chosen === 20) criticals++; }
-    lines.push(`Ataque ${i+1}: d20 [${dice.join(', ')}] → ${chosen}; extra ${extras.map(d=>`d${d.sides}: ${d.value}`).join(', ') || 'nenhum'}; modificador ${r.modifier}; total ${total}${hit === undefined ? '' : `; target ${target}${hit ? chosen === 20 ? ' — crítico' : ' — acerto' : ' — erro'}`}`);
+    let discarded = false;
+    const displayed = dice.map(value => {
+      if (dice.length > 1 && !discarded && value !== chosen) { discarded = true; return `~~${value}~~`; }
+      return String(value);
+    });
+    if (dice.length > 1 && !discarded) displayed[1] = `~~${displayed[1]}~~`;
+    const modifier = r.modifier === 0 ? '' : ` ${r.modifier > 0 ? '+' : '-'} ${Math.abs(r.modifier)}`;
+    const extra = extras.map(d => ` + d${d.sides}[${d.value}]`).join('');
+    lines.push(`d20[${displayed.join(', ')}]${modifier}${extra} = ${total}${hit === undefined ? '' : hit ? chosen === 20 ? ' · crítico' : ' · acerto' : ' · erro'}`);
     if (hit && damage) damageTotal = (damageTotal ?? 0) + damageOnce(damage, chosen === 20);
   }
-  const summary = r.kind === 'd20' && !damage ? (target === undefined ? `Resultados: ${totals.join(', ')}` : `Acertos: ${hits}/${r.count} · Críticos: ${criticals}`) : undefined;
+  const summary = r.kind === 'd20' ? (target === undefined ? `Resultados: ${totals.join(', ')}` : `Acertos: ${hits}/${r.count} · Críticos: ${criticals}`) : undefined;
   return { id: '', name:r.name, kind:r.kind, lines, summary, damageTotal, timestamp:Date.now() };
 }
